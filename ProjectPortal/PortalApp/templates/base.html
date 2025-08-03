@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Project Portal{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+
+        nav {
+            background-color: #007bff;
+            padding: 12px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .title a {
+            font-size: 1.6em;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        nav .auth-links a,
+        nav .auth-links button {
+            background-color: #0056b3;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 5px;
+            font-weight: bold;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        nav .auth-links a:hover,
+        nav .auth-links button:hover {
+            background-color: #004199;
+        }
+
+        .content {
+            padding: 30px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="title">
+            <a href="{% url 'home' %}">Project Submission Portal</a>
+        </div>
+
+        <div class="auth-links">
+            {% if request.path == '/' or request.path == '/accounts/login/' %}
+                <a href="{% url 'login' %}">Login</a>
+            {% elif user.is_authenticated %}
+                <form method="post" action="{% url 'logout' %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit">Logout</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="content">
+        {% block content %}
+        {% endblock %}
+    </div>
+</body>
+</html>

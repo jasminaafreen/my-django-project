@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Student Registration{% endblock %}
+
+{% block content %}
+<style>
+    .register-container {
+        margin-top: 100px;
+        background-color: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        width: 350px;
+        margin-left: auto;
+        margin-right: auto;
+        font-family: Arial, sans-serif;
+    }
+    h2 {
+        text-align: center;
+        color: #333;
+    }
+    button {
+        padding: 10px 20px;
+        background-color: #28a745;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        width: 100%;
+        margin-top: 10px;
+    }
+    a {
+        color: #007bff;
+        text-decoration: none;
+    }
+    p {
+        text-align: center;
+        margin-top: 15px;
+    }
+</style>
+
+<div class="register-container">
+    <!-- Heading and Toggle side-by-side -->
+    <div class="toggle-header">
+        <h2 id="registration-heading">Student Registration</h2>
+        <label class="switch">
+            <input type="checkbox" id="is_admin_toggle" name="is_admin_toggle">
+            <span class="slider round"></span>
+        </label>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <!-- 🔽 Hidden field to carry role to backend -->
+        <input type="hidden" name="role" id="roleInput" value="user">
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p>Already have an account? <a href="{% url 'login' %}">Login here</a></p>
+</div>
+
+<!-- Toggle Switch Styles -->
+<style>
+    .toggle-header {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 25px;
+    }
+
+    .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: 0.4s;
+        border-radius: 34px;
+    }
+
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        left: 4px;
+        bottom: 3.5px;
+        background-color: white;
+        transition: 0.4s;
+        border-radius: 50%;
+    }
+
+    .switch input:checked + .slider {
+        background-color: #28a745;
+    }
+
+    .switch input:checked + .slider:before {
+        transform: translateX(24px);
+    }
+</style>
+
+<!-- Toggle Heading & Role Sync Script -->
+<script>
+    const toggle = document.getElementById('is_admin_toggle');
+    const heading = document.getElementById('registration-heading');
+    const roleInput = document.getElementById('roleInput');
+
+    toggle.addEventListener('change', function () {
+        if (this.checked) {
+            heading.textContent = "Admin Registration";
+            roleInput.value = "admin";
+        } else {
+            heading.textContent = "Student Registration";
+            roleInput.value = "user";
+        }
+    });
+</script>
+{% endblock %}
